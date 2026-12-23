@@ -1,3 +1,5 @@
+using BugTrackingSystem.API.Data;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
 namespace BugTrackingSystem.API
@@ -27,6 +29,11 @@ namespace BugTrackingSystem.API
                     {
                         [new OpenApiSecuritySchemeReference("Bearer", document)] = []
                     });
+            });
+
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
             var app = builder.Build();
